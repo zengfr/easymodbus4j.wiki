@@ -1,4 +1,10 @@
 easymodbus4j 日志工具类
+<dependency>
+  <artifactId>easymodbus4j-core</artifactId>
+  <groupId>com.github.zengfr</groupId>
+  <version>0.0.1</version>
+<dependency>
+
 
 public class ModbusFrameUtil {
 
