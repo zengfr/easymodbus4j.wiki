@@ -1,5 +1,3 @@
-
-
 ![easymodbus4j运行效果图截屏](https://github.com/zengfr/easymodbus4j/blob/master/easymodbus4j-example/src/main/resources/capture.PNG?raw=true)
 # easymodbus4j
 easymodbus4j
@@ -26,12 +24,35 @@ Read/Write Multiple Registers (FC23)
 
 [Repositories Central Sonatype Mvnrepository easymodbus4j](https://mvnrepository.com/artifact/com.github.zengfr/easymodbus4j)
 ``` 
+快速开发Quick Start:
+第一步step1:
 maven:
 <dependency>
 <groupId>com.github.zengfr</groupId>
 <artifactId>easymodbus4j</artifactId>
 <version>0.0.3</version>
 </dependency>
+
+第二步step2:
+2.1 if master 实现implement ResponseHandler接口 see easymodbus4j-example:ModbusMasterResponseHandler.java 
+2.2 if slave 实现implement RequestHandler接口 see easymodbus4j-example:ModbusSlaveRequestHandler.java 
+
+第三步step3:
+modbusServer = ModbusServerFactory.getInstance().createServer4Master(port, responseHandler);
+modbusClient = ModbusClientFactory.getInstance().createClient4Slave(port, requestHandler);
+
+modbusClient = ModbusClientFactory.getInstance().createClient4Master(host, port, responseHandler);
+modbusServer = ModbusServerFactory.getInstance().createServer4Slave(port, requestHandler);
+
+第四步step4:
+4.1 how to send a request ?
+ChannelSender sender = ChannelSenderFactory.getInstance().get(channel);
+sender.readCoils(...)
+sender.readDiscreteInputs(...)
+sender.writeSingleRegister(...)
+4.2 how to show log? 
+see ModbusMasterResponseHandler.java
+ModbusFrameUtil.showFrameLog(logger, channel, frame);
 ``` 
 <pre>
 Example run startup:
@@ -48,3 +69,4 @@ Example run startup:
 5、记事本打开bat文件可以编辑相关参数，如定时延时发送时间以及详细日志开关。
 </pre>
 ![easymodbus4j运行效果图截屏](https://github.com/zengfr/easymodbus4j/blob/master/easymodbus4j-example/src/main/resources/capture.PNG?raw=true)
+
